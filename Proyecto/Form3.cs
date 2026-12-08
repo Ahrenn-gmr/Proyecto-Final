@@ -28,5 +28,13 @@ namespace Proyecto
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
 		}
+		
+		void Button1Click(object sender, EventArgs e)
+		{
+			this.Hide();
+		    Form1 frm1 = new Form1();
+		    frm1.ShowDialog();
+		    this.Show();			
+		}
 	}
 }
