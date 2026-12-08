@@ -18,7 +18,7 @@ namespace Proyecto
 	/// </summary>
 	public partial class Form2 : Form
 	{
-		private string cadenaConexion = @"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + Application.StartupPath + @"\SistemaDb.mdb;";
+		private string cadenaConexion = @"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + Application.StartupPath + @"\SistemaDB.mdb;";
 		private int idSeleccionado = -1;
 		public Form2()
 		{
