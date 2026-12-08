@@ -11,6 +11,8 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Data;
 using System.Data.OleDb;
+using System.IO;
+
 namespace Proyecto
 {
 	/// <summary>
@@ -18,14 +20,18 @@ namespace Proyecto
 	/// </summary>
 	public partial class Form2 : Form
 	{
-		private string cadenaConexion = @"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + Application.StartupPath + @"\SistemaDB.mdb;";
+		private string cadenaConexion;
 		private int idSeleccionado = -1;
+		
 		public Form2()
 		{
 			InitializeComponent();
+			string rutaDb = Path.Combine(Application.StartupPath, "DataBase", "SistemaDB.mdb");
+			cadenaConexion = @"Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + rutaDb + ";";
+			
+			
 			txtId.ReadOnly = true; // El Id es Autonumérico en Access
 			CargarDatos();
-			InitializeComponent();
 		}
 		
 		private void CargarDatos(string filtro = "")
