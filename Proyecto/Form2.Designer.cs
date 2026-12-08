@@ -54,7 +54,7 @@ namespace Proyecto
 			this.btnEliminar = new System.Windows.Forms.Button();
 			this.btnLimpiar = new System.Windows.Forms.Button();
 			this.btnSalir = new System.Windows.Forms.Button();
-			this.dgvAlumnps = new System.Windows.Forms.DataGridView();
+			this.dgvAlumnos = new System.Windows.Forms.DataGridView();
 			this.label3 = new System.Windows.Forms.Label();
 			this.label9 = new System.Windows.Forms.Label();
 			this.label10 = new System.Windows.Forms.Label();
@@ -64,7 +64,7 @@ namespace Proyecto
 			this.textBox1 = new System.Windows.Forms.TextBox();
 			this.textBox2 = new System.Windows.Forms.TextBox();
 			this.textBox3 = new System.Windows.Forms.TextBox();
-			((System.ComponentModel.ISupportInitialize)(this.dgvAlumnps)).BeginInit();
+			((System.ComponentModel.ISupportInitialize)(this.dgvAlumnos)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// label1
@@ -76,7 +76,7 @@ namespace Proyecto
 			this.label1.Size = new System.Drawing.Size(121, 32);
 			this.label1.TabIndex = 0;
 			this.label1.Text = "Buscar:";
-			this.label1.Click += new System.EventHandler(this.Label1Click);
+			//this.label1.Click += new System.EventHandler(this.Label1Click);
 			// 
 			// txtBuscar
 			// 
@@ -85,6 +85,7 @@ namespace Proyecto
 			this.txtBuscar.Name = "txtBuscar";
 			this.txtBuscar.Size = new System.Drawing.Size(209, 32);
 			this.txtBuscar.TabIndex = 1;
+			this.txtBuscar.TextChanged += new System.EventHandler(this.TxtBuscarTextChanged);
 			// 
 			// label2
 			// 
@@ -115,7 +116,7 @@ namespace Proyecto
 			this.label5.Size = new System.Drawing.Size(121, 28);
 			this.label5.TabIndex = 5;
 			this.label5.Text = "Semestre:";
-			this.label5.Click += new System.EventHandler(this.Label5Click);
+			//this.label5.Click += new System.EventHandler(this.Label5Click);
 			// 
 			// label6
 			// 
@@ -204,6 +205,7 @@ namespace Proyecto
 			this.btnGuardar.TabIndex = 15;
 			this.btnGuardar.Text = "Guardar";
 			this.btnGuardar.UseVisualStyleBackColor = true;
+			this.btnGuardar.Click += new System.EventHandler(this.BtnGuardarClick);
 			// 
 			// btnEliminar
 			// 
@@ -214,6 +216,7 @@ namespace Proyecto
 			this.btnEliminar.TabIndex = 16;
 			this.btnEliminar.Text = "Eliminar";
 			this.btnEliminar.UseVisualStyleBackColor = true;
+			this.btnEliminar.Click += new System.EventHandler(this.BtnEliminarClick);
 			// 
 			// btnLimpiar
 			// 
@@ -224,6 +227,7 @@ namespace Proyecto
 			this.btnLimpiar.TabIndex = 17;
 			this.btnLimpiar.Text = "Limpiar";
 			this.btnLimpiar.UseVisualStyleBackColor = true;
+			this.btnLimpiar.Click += new System.EventHandler(this.BtnLimpiarClick);
 			// 
 			// btnSalir
 			// 
@@ -234,15 +238,17 @@ namespace Proyecto
 			this.btnSalir.TabIndex = 18;
 			this.btnSalir.Text = "Salir";
 			this.btnSalir.UseVisualStyleBackColor = true;
+			this.btnSalir.Click += new System.EventHandler(this.BtnSalirClick);
 			// 
-			// dgvAlumnps
+			// dgvAlumnos
 			// 
-			this.dgvAlumnps.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-			this.dgvAlumnps.Location = new System.Drawing.Point(27, 295);
-			this.dgvAlumnps.Name = "dgvAlumnps";
-			this.dgvAlumnps.RowTemplate.Height = 24;
-			this.dgvAlumnps.Size = new System.Drawing.Size(723, 187);
-			this.dgvAlumnps.TabIndex = 19;
+			this.dgvAlumnos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			this.dgvAlumnos.Location = new System.Drawing.Point(27, 295);
+			this.dgvAlumnos.Name = "dgvAlumnos";
+			this.dgvAlumnos.RowTemplate.Height = 24;
+			this.dgvAlumnos.Size = new System.Drawing.Size(723, 187);
+			this.dgvAlumnos.TabIndex = 19;
+			this.dgvAlumnos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvAlumnpsCellContentClick);
 			// 
 			// label3
 			// 
@@ -273,7 +279,7 @@ namespace Proyecto
 			this.label10.Size = new System.Drawing.Size(121, 28);
 			this.label10.TabIndex = 5;
 			this.label10.Text = "Semestre:";
-			this.label10.Click += new System.EventHandler(this.Label5Click);
+			//this.label10.Click += new System.EventHandler(this.Label5Click);
 			// 
 			// label11
 			// 
@@ -335,7 +341,7 @@ namespace Proyecto
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(18)))), ((int)(((byte)(18)))));
 			this.ClientSize = new System.Drawing.Size(813, 504);
-			this.Controls.Add(this.dgvAlumnps);
+			this.Controls.Add(this.dgvAlumnos);
 			this.Controls.Add(this.btnSalir);
 			this.Controls.Add(this.btnLimpiar);
 			this.Controls.Add(this.btnEliminar);
@@ -365,7 +371,7 @@ namespace Proyecto
 			this.Controls.Add(this.label1);
 			this.Name = "Form2";
 			this.Text = "Gestion de alumnos(CRUD)";
-			((System.ComponentModel.ISupportInitialize)(this.dgvAlumnps)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.dgvAlumnos)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
 		}
@@ -378,7 +384,7 @@ namespace Proyecto
 		private System.Windows.Forms.Label label10;
 		private System.Windows.Forms.Label label9;
 		private System.Windows.Forms.Label label3;
-		private System.Windows.Forms.DataGridView dgvAlumnps;
+		private System.Windows.Forms.DataGridView dgvAlumnos;
 		private System.Windows.Forms.Button btnSalir;
 		private System.Windows.Forms.Button btnLimpiar;
 		private System.Windows.Forms.Button btnEliminar;
