@@ -35,7 +35,7 @@ namespace Proyecto
 				try
 				{
 					conn.Open();
-					string query = "SELECT Id, Nombre, Edad, Carrera, Semestre, Promedio FROM Alumnos";
+					string query = "SELECT Id, Nombre, Edad, Carrera, Semestre, Promedio FROM TablaPrincipal";
 					
 					if (!string.IsNullOrWhiteSpace(filtro))
 					{
@@ -131,7 +131,7 @@ namespace Proyecto
 					if (idSeleccionado == -1)
 					{
 						// CREATE (INSERT)
-						string query = "INSERT INTO Alumnos (Nombre, Edad, Carrera, Semestre, Promedio) VALUES (?, ?, ?, ?, ?)";
+						string query = "INSERT INTO TablaPrincipal (Nombre, Edad, Carrera, Semestre, Promedio) VALUES (?, ?, ?, ?, ?)";
 						using (OleDbCommand cmd = new OleDbCommand(query, conn))
 						{
 							cmd.Parameters.AddWithValue("@Nombre", txtNombre.Text.Trim());
@@ -147,7 +147,7 @@ namespace Proyecto
 					else
 					{
 						// UPDATE
-						string query = "UPDATE Alumnos SET Nombre = ?, Edad = ?, Carrera = ?, Semestre = ?, Promedio = ? WHERE Id = ?";
+						string query = "UPDATE TablaPrincipal SET Nombre = ?, Edad = ?, Carrera = ?, Semestre = ?, Promedio = ? WHERE Id = ?";
 						using (OleDbCommand cmd = new OleDbCommand(query, conn))
 						{
 							cmd.Parameters.AddWithValue("@Nombre", txtNombre.Text.Trim());
@@ -211,7 +211,7 @@ namespace Proyecto
 				try
 				{
 					conn.Open();
-					string query = "DELETE FROM Alumnos WHERE Id = ?";
+					string query = "DELETE FROM TablaPrincipal WHERE Id = ?";
 					using (OleDbCommand cmd = new OleDbCommand(query, conn))
 					{
 						cmd.Parameters.AddWithValue("@Id", idSeleccionado);
