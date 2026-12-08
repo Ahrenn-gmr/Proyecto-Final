@@ -28,5 +28,34 @@ namespace Proyecto
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
 		}
+		
+		private void BtnGesticruClick(object sender, EventArgs e)
+		{
+		    this.Hide();
+		    Form2 frm2 = new Form2();
+		    frm2.ShowDialog();
+		    this.Show();
+		}
+		
+		private void BtnAcercaClick(object sender, EventArgs e)
+		{
+		    this.Hide();
+		    Form3 frm3 = new Form3();
+		    frm3.ShowDialog();
+		    this.Show();
+		}
+		
+		private void BtnCerrarSesClick(object sender, EventArgs e)
+		{
+		    this.Hide();
+		    MainForm main = new MainForm();
+		    main.ShowDialog();
+		    this.Close();
+		}
+		
+		private void BtnSalirClick(object sender, EventArgs e)
+		{
+		    Application.Exit();
+		}
 	}
 }
