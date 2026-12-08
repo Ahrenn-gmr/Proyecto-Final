@@ -237,6 +237,7 @@ namespace Proyecto
 			this.dgvAlumnos.RowTemplate.Height = 24;
 			this.dgvAlumnos.Size = new System.Drawing.Size(723, 187);
 			this.dgvAlumnos.TabIndex = 19;
+			this.dgvAlumnos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvAlumnpsCellContentClick);
 			this.dgvAlumnos.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvAlumnpsCellContentClick);
 			// 
 			// Form2
